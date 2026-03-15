@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>вашГамак.рф — Шнуры для плетения гамаков, шатров и подвесных кресел</title>
+    <meta name="description" content="вашГамак.рф — магазин качественного полиэфирного шнура для плетения гамаков, шатров и подвесных кресел. Доставка по всей России.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #333;
+            background: #fff;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(40, 30, 20, 0.85);
+            backdrop-filter: blur(8px);
+            transition: background 0.3s;
+        }
+
+        .header.scrolled {
+            background: rgba(40, 30, 20, 0.95);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #e8d5b7;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav a {
+            color: #e8d5b7;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav a:hover {
+            color: #fff;
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .burger span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: #e8d5b7;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        .burger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .burger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('image/6N4A9041.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 16px 50px;
+            border: 2px solid #e8d5b7;
+            color: #e8d5b7;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: #e8d5b7;
+            color: #281e14;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: bounce 2s infinite;
+        }
+
+        .hero-scroll svg {
+            width: 30px;
+            height: 30px;
+            fill: none;
+            stroke: #e8d5b7;
+            stroke-width: 2;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        .section {
+            padding: 100px 20px;
+        }
+
+        .section-dark {
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        .section-beige {
+            background: #faf8f4;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 16px;
+            font-weight: 300;
+            color: #888;
+            max-width: 700px;
+            margin: 0 auto 60px;
+            line-height: 1.7;
+        }
+
+        .section-dark .section-subtitle {
+            color: #aaa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+
+        .about-text h3 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #281e14;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 40px 30px;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 25px;
+        }
+
+        .feature-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: #b8956a;
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .feature h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .feature p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #aaa;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            background: #fff;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-card-img {
+            transform: scale(1.05);
+        }
+
+        .product-card-img-wrap {
+            overflow: hidden;
+        }
+
+        .product-card-body {
+            padding: 25px;
+        }
+
+        .product-card-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .product-card-desc {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .product-card-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #281e14;
+        }
+
+        .product-card-price span {
+            font-size: 14px;
+            font-weight: 400;
+            color: #999;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            aspect-ratio: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(40, 30, 20, 0);
+            transition: background 0.3s;
+        }
+
+        .gallery-item:hover::after {
+            background: rgba(40, 30, 20, 0.2);
+        }
+
+        .delivery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .delivery-card {
+            text-align: center;
+            padding: 50px 30px;
+            border: 1px solid #eee;
+            transition: border-color 0.3s;
+        }
+
+        .delivery-card:hover {
+            border-color: #b8956a;
+        }
+
+        .delivery-card-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 25px;
+        }
+
+        .delivery-card-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: #b8956a;
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .delivery-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .delivery-card p {
+            font-size: 14px;
+            color: #888;
+            line-height: 1.7;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-item-icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .contact-item-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: #b8956a;
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .contact-item-text {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .contact-item-text a {
+            color: #555;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item-text a:hover {
+            color: #b8956a;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 15px 20px;
+            border: 1px solid #ddd;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+            background: #fff;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: #b8956a;
+        }
+
+        .contact-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            padding: 16px 40px;
+            background: #281e14;
+            color: #e8d5b7;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: background 0.3s;
+            align-self: flex-start;
+        }
+
+        .contact-form button:hover {
+            background: #3d2e1e;
+        }
+
+        .footer {
+            background: #1a1a1a;
+            color: #888;
+            padding: 50px 20px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #e8d5b7;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-links a {
+            color: #888;
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #e8d5b7;
+        }
+
+        .footer-copy {
+            font-size: 13px;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: #fff;
+            cursor: pointer;
+            background: none;
+            border: none;
+            line-height: 1;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 50px;
+            cursor: pointer;
+            padding: 20px;
+            user-select: none;
+        }
+
+        .lightbox-prev {
+            left: 10px;
+        }
+
+        .lightbox-next {
+            right: 10px;
+        }
+
+        @media (max-width: 960px) {
+            .nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(40, 30, 20, 0.95);
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+
+            .nav.open {
+                display: flex;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .about-img {
+                height: 300px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .delivery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 60px 20px;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-content h1 {
+                font-size: 28px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 4px;
+            }
+
+            .products-grid {
+                gap: 20px;
+            }
+
+            .product-card-img {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="header-inner">
+            <a href="#" class="logo">вашГамак.рф</a>
+            <nav class="nav" id="nav">
+                <a href="#about">О нас</a>
+                <a href="#products">Каталог</a>
+                <a href="#gallery">Галерея</a>
+                <a href="#delivery">Доставка</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+            <button class="burger" id="burger" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>вашГамак.рф</h1>
+            <p>Качественный полиэфирный шнур для плетения гамаков, шатров и подвесных кресел</p>
+            <a href="#products" class="hero-btn">Смотреть каталог</a>
+        </div>
+        <div class="hero-scroll">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+    </section>
+
+    <section class="section section-dark" id="features">
+        <div class="container">
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h4>Прочность</h4>
+                    <p>Высококачественное нейлоновое волокно обеспечивает отличную износостойкость и долговечность</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </div>
+                    <h4>Комфорт</h4>
+                    <p>Оптимальная мягкость и гладкая текстура для удобного плетения и приятных тактильных ощущений</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    </div>
+                    <h4>Доставка по РФ</h4>
+                    <p>Отправляем заказы по всей России — Почтой, СДЭК, ПЭК и другими транспортными компаниями</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <img src="image/6N4A9038.jpg" alt="Гамаковый шнур" class="about-img">
+                <div class="about-text">
+                    <h3>О нашем шнуре</h3>
+                    <p>Гамаковый шнур — это прочный и надёжный материал, предназначенный специально для плетения шатров, гамаков и подвесных кресел. Он изготавливается из высококачественного нейлонового волокна, которое обладает отличной прочностью и износостойкостью.</p>
+                    <p>Наша основная концепция — высокая прочность и достаточная мягкость шнура для более комфортного плетения, вязания и шитья ваших изделий.</p>
+                    <p>Шнур имеет оптимальную толщину и гладкую текстуру, что обеспечивает долговечность гамаков и подвесных кресел. Его уникальная структура позволяет равномерно распределять нагрузку, что делает его идеальным выбором для создания надёжной поддержки.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-beige" id="products">
+        <div class="container">
+            <h2 class="section-title">Каталог</h2>
+            <p class="section-subtitle">Широкий выбор шнуров разных цветов и аксессуаров для плетения</p>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-card-img-wrap">
+                        <img src="image/6N4A8869.jpg" alt="Шнур гамаковый Мокко" class="product-card-img">
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-card-title">Шнур плетёный гамаковый Мокко, 5 мм</div>
+                        <div class="product-card-desc">Полиэфирный шнур со статическим сердечником</div>
+                        <div class="product-card-price">5,50 <span>₽/м</span></div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-card-img-wrap">
+                        <img src="image/6N4A8948.jpg" alt="Ножницы" class="product-card-img">
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-card-title">Ножницы супер-острые 19 см</div>
+                        <div class="product-card-desc">Для резки кожи, плотных тканей и гамакового шнура</div>
+                        <div class="product-card-price">500 <span>₽</span></div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-card-img-wrap">
+                        <img src="image/6N4A8952.jpg" alt="Шнур гамаковый Шоколад" class="product-card-img">
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-card-title">Шнур плетёный гамаковый Шоколад, 5 мм</div>
+                        <div class="product-card-desc">Полиэфирный шнур со статическим сердечником</div>
+                        <div class="product-card-price">5,50 <span>₽/м</span></div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-card-img-wrap">
+                        <img src="image/6N4A9030.jpg" alt="Шнур гамаковый Золотой" class="product-card-img">
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-card-title">Шнур плетёный гамаковый Золотой, 5 мм</div>
+                        <div class="product-card-desc">Полиэфирный шнур со статическим сердечником</div>
+                        <div class="product-card-price">5,50 <span>₽/м</span></div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-card-img-wrap">
+                        <img src="image/6N4A9032.jpg" alt="Набор колец" class="product-card-img">
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-card-title">Набор колец для подвесных кресел</div>
+                        <div class="product-card-desc">Диаметр 70/90 мм, толщина 1,5 мм</div>
+                        <div class="product-card-price">990 <span>₽</span></div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-card-img-wrap">
+                        <img src="image/6N4A9039.jpg" alt="Деревянная основа" class="product-card-img">
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-card-title">Деревянная основа для детских качелей</div>
+                        <div class="product-card-desc">Стиль бохо, 40×22 см, лиственница</div>
+                        <div class="product-card-price">900 <span>₽</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Галерея</h2>
+            <p class="section-subtitle">Наши работы и материалы</p>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="image/0002.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/0003.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/0004.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/0005.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/0010.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/0011.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/0018.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/0019.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/0023.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/0026.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/0027.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/0031.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/0035.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/0041.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/0046.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/0132.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/0135.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/0136.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/photo_2025-08-05_16-35-44.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/photo_2025-08-05_16-35-51.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/photo_2025-08-05_16-36-09.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/photo_2025-08-05_16-36-13.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/photo_2025-08-11_20-29-57.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/photo_2025-08-11_20-30-05.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/photo_2025-08-11_20-30-09.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/photo_2025-08-11_20-30-18.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/photo_2025-08-13_12-39-27 (2).jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/photo_2025-08-13_12-39-37.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/photo_2025-08-17_19-36-43.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/photo_2025-08-17_19-36-44 (2).jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/photo_2025-08-17_19-36-49.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/photo_2025-08-17_19-37-01.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/photo_2025-08-17_19-37-05.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/photo_2025-08-17_19-37-06 (2).jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/photo_2025-08-17_19-37-12.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/photo_2025-08-17_19-37-20 (2).jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/photo_2025-08-17_19-37-26.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/6N4A9043.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/6N4A9061.jpg" alt="Фото работы"></div>
+                <div class="gallery-item"><img src="image/6N4A8949.jpg" alt="Фото работы"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-beige" id="delivery">
+        <div class="container">
+            <h2 class="section-title">Доставка и оплата</h2>
+            <p class="section-subtitle">Мы предлагаем несколько удобных способов доставки вашего заказа</p>
+            <div class="delivery-grid">
+                <div class="delivery-card">
+                    <div class="delivery-card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    </div>
+                    <h4>Самовывоз</h4>
+                    <p>Бесплатный самовывоз из нашего пункта выдачи. Позвоните для уточнения адреса и времени.</p>
+                </div>
+                <div class="delivery-card">
+                    <div class="delivery-card-icon">
+                        <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                    </div>
+                    <h4>Транспортные компании</h4>
+                    <p>Доставка СДЭК, Почтой России, ПЭК, Энергия — от 400 ₽. Срок зависит от региона.</p>
+                </div>
+                <div class="delivery-card">
+                    <div class="delivery-card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    </div>
+                    <h4>Авито Доставка</h4>
+                    <p>Удобная доставка через платформу Авито — от 50 до 250 ₽ в зависимости от региона.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contacts">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <p class="section-subtitle">Свяжитесь с нами любым удобным способом</p>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Наши контакты</h3>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">
+                            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        </div>
+                        <div class="contact-item-text">
+                            <a href="tel:+79283658988">+7 (928) 365-89-88</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">
+                            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        </div>
+                        <div class="contact-item-text">
+                            <a href="mailto:gamakov_shnur@mail.ru">gamakov_shnur@mail.ru</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">
+                            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        </div>
+                        <div class="contact-item-text">Россия, Краснодарский край</div>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <input type="text" placeholder="Ваше имя" required>
+                    <input type="tel" placeholder="Телефон" required>
+                    <input type="email" placeholder="E-mail">
+                    <textarea placeholder="Сообщение"></textarea>
+                    <button type="submit">Отправить</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-logo">вашГамак.рф</div>
+            <div class="footer-links">
+                <a href="#about">О нас</a>
+                <a href="#products">Каталог</a>
+                <a href="#gallery">Галерея</a>
+                <a href="#delivery">Доставка</a>
+                <a href="#contacts">Контакты</a>
+            </div>
+            <div class="footer-copy">&copy; 2025 вашГамак.рф</div>
+        </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev">&#10094;</button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext">&#10095;</button>
+        <img src="" alt="" id="lightboxImg">
+    </div>
+
+    <script>
+        (function() {
+            var header = document.getElementById('header');
+            var burger = document.getElementById('burger');
+            var nav = document.getElementById('nav');
+            var lightbox = document.getElementById('lightbox');
+            var lightboxImg = document.getElementById('lightboxImg');
+            var lightboxClose = document.getElementById('lightboxClose');
+            var lightboxPrev = document.getElementById('lightboxPrev');
+            var lightboxNext = document.getElementById('lightboxNext');
+            var galleryItems = document.querySelectorAll('.gallery-item img');
+            var currentIndex = 0;
+
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            burger.addEventListener('click', function() {
+                burger.classList.toggle('active');
+                nav.classList.toggle('open');
+            });
+
+            nav.querySelectorAll('a').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    burger.classList.remove('active');
+                    nav.classList.remove('open');
+                });
+            });
+
+            function openLightbox(index) {
+                currentIndex = index;
+                lightboxImg.src = galleryItems[currentIndex].src;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            function showPrev() {
+                currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+                lightboxImg.src = galleryItems[currentIndex].src;
+            }
+
+            function showNext() {
+                currentIndex = (currentIndex + 1) % galleryItems.length;
+                lightboxImg.src = galleryItems[currentIndex].src;
+            }
+
+            galleryItems.forEach(function(item, index) {
+                item.addEventListener('click', function() {
+                    openLightbox(index);
+                });
+            });
+
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightboxPrev.addEventListener('click', function(e) { e.stopPropagation(); showPrev(); });
+            lightboxNext.addEventListener('click', function(e) { e.stopPropagation(); showNext(); });
+
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (!lightbox.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') showPrev();
+                if (e.key === 'ArrowRight') showNext();
+            });
+
+            var form = document.getElementById('contactForm');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Спасибо! Ваше сообщение отправлено. Мы свяжемся с вами в ближайшее время.');
+                form.reset();
+            });
+        })();
+    </script>
+</body>
+</html>
